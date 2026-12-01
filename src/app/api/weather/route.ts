@@ -1,10 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, connection } from 'next/server';
 import { DEFAULT_CITY, GTA_CITIES, isValidGtaCity } from '@/lib/cities';
 import { getCityWeather } from '@/lib/weather-service';
 
-export const dynamic = 'force-dynamic';
-
 export async function GET(request: NextRequest) {
+  await connection();
   const { searchParams } = request.nextUrl;
   const rawCity = searchParams.get('city') ?? DEFAULT_CITY;
   const forceRefresh = searchParams.get('refresh') === 'true';

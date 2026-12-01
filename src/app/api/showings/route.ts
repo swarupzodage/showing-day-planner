@@ -1,9 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, connection } from 'next/server';
 import { createSavedShowing, listUpcomingShowings } from '@/lib/showings-service';
 
-export const dynamic = 'force-dynamic';
-
 export async function GET() {
+  await connection();
   try {
     const result = await listUpcomingShowings();
     return NextResponse.json(result, { status: 200 });

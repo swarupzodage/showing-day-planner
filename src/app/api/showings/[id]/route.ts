@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { deleteSavedShowing } from '@/lib/showings-service';
 
-export const dynamic = 'force-dynamic';
-
 export async function DELETE(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> }

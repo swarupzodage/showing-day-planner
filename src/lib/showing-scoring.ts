@@ -100,7 +100,12 @@ export function scoreShowingConditions(metrics: HourlyWindowMetrics): {
   let status: ShowingStatus;
   if (codeInfo.isSevere || finalScore < 45 || metrics.precipProb >= 65) {
     status = 'poor';
-  } else if (finalScore >= 75 && metrics.precipProb < 40 && !codeInfo.isPrecipitation) {
+  } else if (
+    finalScore >= 75 &&
+    metrics.precipProb < 30 &&
+    metrics.precipMm < 0.2 &&
+    !codeInfo.isPrecipitation
+  ) {
     status = 'good';
   } else {
     status = 'fair';
